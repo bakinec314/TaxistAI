@@ -12,3 +12,4 @@ jobs:
       - run: cd taxist_android && gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with: {name: TaxistAI-debug-apk, path: taxist_android/app/build/outputs/apk/debug/*.apk}
+
