@@ -1,0 +1,5 @@
+package ru.taxist.ai;
+import android.app.*; import android.os.*; import android.content.*; import android.provider.Settings; import android.view.*; import android.webkit.*; import android.widget.*;
+public class MainActivity extends Activity {
+ public void onCreate(Bundle b){super.onCreate(b); LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL); WebView w=new WebView(this);w.getSettings().setJavaScriptEnabled(true);w.getSettings().setDomStorageEnabled(true);w.loadUrl("file:///android_asset/index.html");root.addView(w,new LinearLayout.LayoutParams(-1,0,1)); Button btn=new Button(this);btn.setText("Включить плавающую цену заказа");root.addView(btn);btn.setOnClickListener(v->{if(!Settings.canDrawOverlays(this)){Intent i=new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,android.net.Uri.parse("package:"+getPackageName()));startActivity(i);} else {startService(new Intent(this,OverlayService.class));} startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));});setContentView(root); }
+}
