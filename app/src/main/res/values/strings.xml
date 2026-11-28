@@ -1,2 +1,4 @@
-<string name="service_description">Показывает путь заказов в плавающей кнопке</string>
-<string name="service_description">TaxistAI — помощник водителя</string>
+<resources>
+    <string name="app_name">Таксист ИИ</string>
+    <string name="service_description">TaxistAI — помощник водителя</string>
+</resources>
