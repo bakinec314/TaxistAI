@@ -1,19 +1,87 @@
 package ru.taxist.ai;
-import android.accessibilityservice.*;import android.view.accessibility.*;import android.content.*;import java.util.regex.*;import android.os.*;
+
+import android.accessibilityservice.*;
+import android.view.accessibility.*;
+import android.content.*;
+import java.util.regex.*;
+
 public class PriceAccessibilityService extends AccessibilityService {
- private long last=0;
- public void onAccessibilityEvent(AccessibilityEvent e){
-  if(e==null)return; if(System.currentTimeMillis()-last<700)return;last=System.currentTimeMillis();
-  StringBuilder sb=new StringBuilder();if(e.getText()!=null)for(CharSequence c:e.getText())sb.append(c).append(' ');
-  collect(getRootInActiveWindow(),sb,0);String s=sb.toString();
-  String km=find(s,"(\\d+[.,]?\\d*)\\s*км"),mins=find(s,"(\\d+)\\s*мин");
-  String coef=find(s,"(?:×|x|х)\\s*(\\d+[.,]?\\d*)");
-  String tariff=s.toLowerCase().contains("комфорт+")?"Комфорт+":s.toLowerCase().contains("комфорт")?"Комфорт":s.toLowerCase().contains("эконом")?"Эконом":"—";
-  String price="";Matcher m=Pattern.compile("(?<!\\d)(\\d{2,5})\\s*(?:₽|руб(?:\\.|лей|ля)?)(?!\\w)",Pattern.CASE_INSENSITIVE).matcher(s);if(m.find())price=m.group(1)+" ₽";
-  String diag="Taxist ИИ | "+(price.isEmpty()?"Цена скрыта":"Цена "+price)+" | подача "+(km.isEmpty()?"?":km+" км")+" "+(mins.isEmpty()?"":mins+" мин")+" | "+tariff+" | коэф "+(coef.isEmpty()?"?":coef);
-  Intent i=new Intent(this,OverlayService.class);i.putExtra("diag",diag);i.setAction("DIAG");startService(i);
- }
- String find(String s,String p){Matcher m=Pattern.compile(p,Pattern.CASE_INSENSITIVE).matcher(s);return m.find()?m.group(1).replace(',','.'): "";}
- void collect(AccessibilityNodeInfo n,StringBuilder s,int depth){if(n==null||depth>25)return;CharSequence t=n.getText(),d=n.getContentDescription();if(t!=null)s.append(t).append(' ');if(d!=null)s.append(d).append(' ');for(int x=0;x<n.getChildCount();x++)collect(n.getChild(x),s,depth+1);}
- public void onInterrupt(){}
+
+    private long lastUpdate = 0;
+    private String lastText = "";
+
+    @Override
+    public void onAccessibilityEvent(AccessibilityEvent e) {
+        if (e == null) return;
+
+        AccessibilityNodeInfo root = getRootInActiveWindow();
+        if (root == null) return;
+
+        StringBuilder sb = new StringBuilder();
+        collect(root, sb, 0);
+
+        String s = sb.toString().replaceAll("\\s+", " ").trim();
+
+        if (s.length() < 15 || s.equals(lastText)) return;
+
+        long now = System.currentTimeMillis();
+        if (now - lastUpdate < 1200) return;
+
+        lastText = s;
+        lastUpdate = now;
+
+        String info = extract(s);
+
+        if (!info.isEmpty()) {
+            Intent i = new Intent(this, OverlayService.class);
+            i.setAction("UPDATE_PRICE");
+            i.putExtra("price", info);
+            startService(i);
+        }
+    }
+
+    void collect(AccessibilityNodeInfo n, StringBuilder s, int depth) {
+        if (n == null || depth > 25) return;
+
+        CharSequence t = n.getText();
+        CharSequence d = n.getContentDescription();
+
+        if (t != null) s.append(t).append(' ');
+        if (d != null) s.append(d).append(' ');
+
+        for (int x = 0; x < n.getChildCount(); x++) {
+            collect(n.getChild(x), s, depth + 1);
+        }
+    }
+
+    String extract(String s) {
+        StringBuilder out = new StringBuilder();
+
+        Matcher km = Pattern.compile(
+            "(\\d+[.,]?\\d*)\\s*км",
+            Pattern.CASE_INSENSITIVE
+        ).matcher(s);
+
+        Matcher coef = Pattern.compile(
+            "[×xх]\\s*(\\d+[.,]?\\d*)"
+        ).matcher(s);
+
+        if (km.find()) {
+            out.append("Подача/расстояние: ")
+               .append(km.group(1)).append(" км");
+        }
+
+        if (coef.find()) {
+            if (out.length() > 0) out.append("\\n");
+            out.append("Коэффициент: ×")
+               .append(coef.group(1));
+        }
+
+        if (out.length() == 0) return "";
+
+        return out.toString();
+    }
+
+    @Override
+    public void onInterrupt() {}
 }
