@@ -1,28 +1,50 @@
 package ru.taxist.ai;
-import android.app.*;
-import android.os.*;
-import android.content.*;
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.content.Intent;
+import android.net.Uri;
 import android.provider.Settings;
-import android.view.*;
-import android.widget.*;
+import android.view.View;
+import android.view.Window;
+import android.view.WindowManager;
 import android.graphics.Color;
+import android.graphics.Typeface;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Button;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.webkit.WebSettings;
 
 public class MainActivity extends Activity {
-    private LinearLayout root;
-    private TextView status;
-    public void onCreate(Bundle b){
-        super.onCreate(b);
-        root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);root.setPadding(28,24,28,24);root.setBackgroundColor(Color.rgb(20,20,20));
-        TextView title=new TextView(this);title.setText("🚕 Таксист ИИ");title.setTextSize(25);title.setTextColor(Color.WHITE);title.setTypeface(null,1);root.addView(title);
-        TextView desc=new TextView(this);desc.setText("Помощник оценки предложений. Не принимает и не отменяет заказы автоматически.");desc.setTextColor(Color.LTGRAY);desc.setPadding(0,12,0,20);root.addView(desc);
-        status=new TextView(this);status.setTextColor(Color.WHITE);status.setTextSize(16);root.addView(status);
-        addButton("1. Разрешить плавающую кнопку",()->{if(!Settings.canDrawOverlays(this)){Intent i=new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,android.net.Uri.parse("package:"+getPackageName()));startActivity(i);}else status.setText("Разрешение плашки уже включено.");});
-        addButton("2. Включить распознавание экрана",()->startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
-        addButton("Показать тестовый квадрат",()->{if(Settings.canDrawOverlays(this)){Intent i=new Intent(this,OverlayService.class);i.setAction("SHOW_PRICE");i.putExtra("price","888 ₽");startService(i);}else status.setText("Сначала разреши отображение поверх окон.");});
-        addButton("Скрыть квадрат",()->{Intent i=new Intent(this,OverlayService.class);i.setAction("HIDE_PRICE");startService(i);});
-        addButton("О настройках службы",()->new AlertDialog.Builder(this).setTitle("Настройка").setMessage("Разреши отображение поверх окон и включи службу «Таксист ИИ» в Специальных возможностях. Распознавание зависит от доступного экранного текста Яндекс Про.").setPositiveButton("OK",null).show());
-        setContentView(root);
+    private WebView web;
+    private TextView permissionText;
+    private int dp(float v){return (int)(v*getResources().getDisplayMetrics().density+0.5f);}
+    private TextView text(String s,int size,int color,boolean bold){
+        TextView t=new TextView(this);t.setText(s);t.setTextSize(size);t.setTextColor(color);if(bold)t.setTypeface(null,Typeface.BOLD);return t;
     }
-    private void addButton(String text,Runnable action){Button b=new Button(this);b.setText(text);b.setTextColor(Color.BLACK);b.setAllCaps(false);b.setTextSize(16);root.addView(b);b.setOnClickListener(v->action.run());}
-    @Override protected void onResume(){super.onResume();if(status!=null)status.setText(Settings.canDrawOverlays(this)?"Разрешение плашки: включено":"Разрешение плашки: нужно включить");}
+    @Override public void onCreate(Bundle b){
+        super.onCreate(b);
+        Window w=getWindow();w.setStatusBarColor(Color.rgb(10,13,19));w.setNavigationBarColor(Color.rgb(10,13,19));
+        w.getDecorView().setSystemUiVisibility(0);
+        LinearLayout shell=new LinearLayout(this);shell.setOrientation(LinearLayout.VERTICAL);shell.setBackgroundColor(Color.rgb(10,13,19));
+        LinearLayout top=new LinearLayout(this);top.setOrientation(LinearLayout.VERTICAL);top.setPadding(dp(18),dp(15),dp(18),dp(13));top.setBackgroundColor(Color.rgb(18,23,31));
+        TextView title=text("🚕  Taxist AI",23,Color.WHITE,true);top.addView(title);
+        TextView subtitle=text("Умный помощник водителя · 7.3",13,Color.rgb(166,179,194),false);LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(-1,-2);sp.topMargin=dp(4);top.addView(subtitle,sp);
+        permissionText=text("",13,Color.rgb(225,230,238),false);permissionText.setPadding(dp(12),dp(10),dp(12),dp(10));permissionText.setBackgroundColor(Color.rgb(34,42,53));LinearLayout.LayoutParams pp=new LinearLayout.LayoutParams(-1,-2);pp.topMargin=dp(12);top.addView(permissionText,pp);
+        LinearLayout actions=new LinearLayout(this);actions.setOrientation(LinearLayout.HORIZONTAL);actions.setPadding(0,dp(9),0,0);
+        Button overlay=button("Плашка");Button access=button("Распознавание");
+        actions.addView(overlay,new LinearLayout.LayoutParams(0,-2,1));LinearLayout.LayoutParams ap=new LinearLayout.LayoutParams(0,-2,1);ap.leftMargin=dp(8);actions.addView(access,ap);top.addView(actions);
+        overlay.setOnClickListener(v->{if(!Settings.canDrawOverlays(this)){Intent i=new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,Uri.parse("package:"+getPackageName()));startActivity(i);}else statusUpdate();});
+        access.setOnClickListener(v->startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
+        shell.addView(top,new LinearLayout.LayoutParams(-1,-2));
+        web=new WebView(this);web.setBackgroundColor(Color.rgb(10,13,19));WebSettings settings=web.getSettings();settings.setJavaScriptEnabled(true);settings.setDomStorageEnabled(true);settings.setAllowFileAccess(true);settings.setAllowContentAccess(true);settings.setSupportZoom(false);settings.setBuiltInZoomControls(false);settings.setDisplayZoomControls(false);
+        web.setWebViewClient(new WebViewClient());web.loadUrl("file:///android_asset/index.html");
+        shell.addView(web,new LinearLayout.LayoutParams(-1,0,1));setContentView(shell);statusUpdate();
+    }
+    private Button button(String s){Button b=new Button(this);b.setText(s);b.setAllCaps(false);b.setTextSize(13);b.setTextColor(Color.WHITE);b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.rgb(43,53,66)));return b;}
+    private void statusUpdate(){if(permissionText==null)return;boolean draw=Settings.canDrawOverlays(this);permissionText.setText(draw?"● Плавающая плашка разрешена":"○ Нужно разрешить плашку поверх других приложений");permissionText.setTextColor(draw?Color.rgb(137,231,184):Color.rgb(255,221,120));}
+    @Override protected void onResume(){super.onResume();statusUpdate();}
+    @Override public void onBackPressed(){if(web!=null&&web.canGoBack())web.goBack();else super.onBackPressed();}
 }
