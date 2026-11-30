@@ -1,88 +1,61 @@
 package ru.taxist.ai;
 
-import android.app.*;
-import android.os.*;
-import android.content.*;
+import android.app.Service;
+import android.content.Intent;
+import android.os.IBinder;
 import android.graphics.PixelFormat;
-import android.view.*;
-import android.widget.*;
+import android.graphics.drawable.GradientDrawable;
+import android.view.Gravity;
+import android.view.MotionEvent;
+import android.view.WindowManager;
+import android.widget.TextView;
+import android.os.Build;
 
 public class OverlayService extends Service {
-    WindowManager wm;
-    TextView pill;
-    WindowManager.LayoutParams lp;
-    String price = "Таксист ИИ\nОжидание заказа";
+    private WindowManager wm;
+    private TextView square;
+    private WindowManager.LayoutParams lp;
+    private boolean attached=false;
 
-    public void onCreate() {
+    @Override public void onCreate() {
         super.onCreate();
-
-        wm = (WindowManager) getSystemService(WINDOW_SERVICE);
-        pill = new TextView(this);
-
-        pill.setText(price);
-        pill.setTextColor(0xff111111);
-        pill.setTextSize(15);
-        pill.setTypeface(null, 1);
-        pill.setPadding(16, 12, 16, 12);
-        pill.setBackgroundColor(0xffffcc33);
-        pill.setElevation(12);
-
-        lp = new WindowManager.LayoutParams(
-            WindowManager.LayoutParams.WRAP_CONTENT,
-            WindowManager.LayoutParams.WRAP_CONTENT,
-            Build.VERSION.SDK_INT >= 26
-                ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
-                : WindowManager.LayoutParams.TYPE_PHONE,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
-                | WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
-            PixelFormat.TRANSLUCENT
-        );
-
-        lp.gravity = Gravity.TOP | Gravity.RIGHT;
-        lp.x = 24;
-        lp.y = 220;
-
-        wm.addView(pill, lp);
-
-        pill.setOnTouchListener(new View.OnTouchListener() {
-            int ox, oy;
-            float x, y;
-
-            public boolean onTouch(View v, MotionEvent e) {
-                if (e.getAction() == MotionEvent.ACTION_DOWN) {
-                    ox = lp.x;
-                    oy = lp.y;
-                    x = e.getRawX();
-                    y = e.getRawY();
-                    return true;
-                }
-
-                if (e.getAction() == MotionEvent.ACTION_MOVE) {
-                    lp.x = ox + (int)(x - e.getRawX());
-                    lp.y = oy + (int)(e.getRawY() - y);
-                    wm.updateViewLayout(pill, lp);
-                    return true;
-                }
-
+        wm=(WindowManager)getSystemService(WINDOW_SERVICE);
+        square=new TextView(this);
+        square.setText("—");
+        square.setTextColor(0xffffffff);
+        square.setTextSize(25);
+        square.setTypeface(null, android.graphics.Typeface.BOLD);
+        square.setGravity(Gravity.CENTER);
+        square.setPadding(4,4,4,4);
+        GradientDrawable bg=new GradientDrawable();
+        bg.setColor(0xff171717); bg.setCornerRadius(18f);
+        bg.setStroke(3,0xffffd400);
+        square.setBackground(bg);
+        int type=Build.VERSION.SDK_INT>=26?WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY:WindowManager.LayoutParams.TYPE_PHONE;
+        lp=new WindowManager.LayoutParams(92,92,type,WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE|WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,PixelFormat.TRANSLUCENT);
+        lp.gravity=Gravity.TOP|Gravity.RIGHT; lp.x=24; lp.y=220;
+        square.setOnTouchListener(new android.view.View.OnTouchListener(){
+            int sx,sy; float rx,ry;
+            public boolean onTouch(android.view.View v, MotionEvent e){
+                if(e.getAction()==MotionEvent.ACTION_DOWN){sx=lp.x;sy=lp.y;rx=e.getRawX();ry=e.getRawY();return true;}
+                if(e.getAction()==MotionEvent.ACTION_MOVE){lp.x=sx+(int)(rx-e.getRawX());lp.y=sy+(int)(e.getRawY()-ry);if(attached)wm.updateViewLayout(square,lp);return true;}
                 return true;
             }
         });
     }
-
-    public int onStartCommand(Intent i, int f, int id) {
-        if (i != null && "UPDATE_PRICE".equals(i.getAction())) {
-            price = i.getStringExtra("price");
-            if (pill != null) pill.setText(price);
-        }
-        return START_STICKY;
+    private void show(String price){
+        square.setText(price==null||price.isEmpty()?"—":price);
+        if(!attached){wm.addView(square,lp);attached=true;}
     }
-
-    public IBinder onBind(Intent i) {
-        return null;
+    private void hide(){if(attached){wm.removeView(square);attached=false;}}
+    @Override public int onStartCommand(Intent i,int flags,int id){
+        if(i==null)return START_NOT_STICKY;
+        String action=i.getAction();
+        if("SHOW_PRICE".equals(action))show(i.getStringExtra("price"));
+        else if("HIDE_PRICE".equals(action))hide();
+        else if("STOP_OVERLAY".equals(action))stopSelf();
+        return START_NOT_STICKY;
     }
-
-    public void onDestroy() {
-        if (pill != null) wm.removeView(pill);
-        super.onDestroy();
-    }
+    @Override public IBinder onBind(Intent i){return null;}
+    @Override public void onDestroy(){hide();super.onDestroy();}
 }
