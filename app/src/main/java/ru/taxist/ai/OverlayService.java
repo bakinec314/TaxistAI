@@ -51,7 +51,7 @@ public class OverlayService extends Service {
     @Override public int onStartCommand(Intent i,int flags,int id){
         if(i==null)return START_NOT_STICKY;
         String action=i.getAction();
-        if("SHOW_PRICE".equals(action))show(i.getStringExtra("price"));
+        if("SHOW_PRICE".equals(action))show(i.getStringExtra("price"));\n        else if("IDLE".equals(action))show("…");
         else if("HIDE_PRICE".equals(action))hide();
         else if("STOP_OVERLAY".equals(action))stopSelf();
         return START_NOT_STICKY;
