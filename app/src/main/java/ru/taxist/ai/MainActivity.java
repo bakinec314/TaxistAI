@@ -31,7 +31,7 @@ public class MainActivity extends Activity {
         LinearLayout shell=new LinearLayout(this);shell.setOrientation(LinearLayout.VERTICAL);shell.setBackgroundColor(Color.rgb(10,13,19));
         LinearLayout top=new LinearLayout(this);top.setOrientation(LinearLayout.VERTICAL);top.setPadding(dp(18),dp(15),dp(18),dp(13));top.setBackgroundColor(Color.rgb(18,23,31));
         TextView title=text("🚕  Taxist AI",23,Color.WHITE,true);top.addView(title);
-        TextView subtitle=text("Умный помощник водителя · 7.3",13,Color.rgb(166,179,194),false);LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(-1,-2);sp.topMargin=dp(4);top.addView(subtitle,sp);
+        TextView subtitle=text("Умный помощник водителя · 7.5",13,Color.rgb(166,179,194),false);LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(-1,-2);sp.topMargin=dp(4);top.addView(subtitle,sp);
         permissionText=text("",13,Color.rgb(225,230,238),false);permissionText.setPadding(dp(12),dp(10),dp(12),dp(10));permissionText.setBackgroundColor(Color.rgb(34,42,53));LinearLayout.LayoutParams pp=new LinearLayout.LayoutParams(-1,-2);pp.topMargin=dp(12);top.addView(permissionText,pp);
         LinearLayout actions=new LinearLayout(this);actions.setOrientation(LinearLayout.HORIZONTAL);actions.setPadding(0,dp(9),0,0);
         Button overlay=button("Плашка");Button access=button("Распознавание");
