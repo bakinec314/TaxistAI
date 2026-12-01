@@ -19,7 +19,7 @@ public class PriceAccessibilityService extends AccessibilityService {
         AccessibilityNodeInfo root=getRootInActiveWindow(); if(root==null)return;
         StringBuilder b=new StringBuilder(); collect(root,b,0);
         String s=b.toString().replaceAll("\\s+"," ").trim();
-        if(s.length()<8)return;
+        if(s.length()<8){send("IDLE",null);return;}
 
         String lower=s.toLowerCase();
         // Trip-in-progress / post-trip screens: hide the estimator.
@@ -29,7 +29,7 @@ public class PriceAccessibilityService extends AccessibilityService {
         // Only show when the screen resembles an incoming offer and has a readable amount.
         boolean offer=containsAny(lower,"принять","заказ","комфорт","комфорт+","comfort","comfort+");
         String price=findPrice(s);
-        if(!offer||price==null){send("HIDE_PRICE",null);return;}
+        if(!offer||price==null){send("IDLE",null);previousOffer="";return;}
         if(s.equals(previousOffer))return;
         previousOffer=s;
         String tariff=containsAny(lower,"комфорт+","comfort+")?"Комфорт+":"Комфорт";
@@ -62,7 +62,7 @@ public class PriceAccessibilityService extends AccessibilityService {
     }
     private boolean containsAny(String s,String... words){for(String w:words)if(s.contains(w))return true;return false;}
     private void send(String action,String price){
-        Intent i=new Intent(this,OverlayService.class);i.setAction(action);if(price!=null)i.putExtra("price",price);startService(i);
+        Intent i=new Intent(this,OverlayService.class);i.setAction(action);if(price!=null)i.putExtra("price",price);try{startService(i);}catch(Exception ignored){}
     }
     private void collect(AccessibilityNodeInfo n,StringBuilder b,int depth){
         if(n==null||depth>30)return;
