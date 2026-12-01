@@ -50,14 +50,14 @@ public class PriceAccessibilityService extends AccessibilityService {
     }
     private String findPrice(String s){
         // Handles grouped digits (e.g. "1 250 ₽", non-breaking spaces and OCR spacing).
-        Pattern p=Pattern.compile("([0-9]{2,3}(?:[\\\\s\\\\u00A0.,][0-9]{3})+|[0-9]{2,5})\\\\s*(?:₽|руб(?:лей|ля)?|р\\\\.?)(?:\\\\s|$)",Pattern.CASE_INSENSITIVE);
+        Pattern p=Pattern.compile("([0-9]{2,3}(?:[\\s\\u00A0.,][0-9]{3})+|[0-9]{2,5})\\s*(?:₽|руб(?:лей|ля)?|р\\.?)(?:\\s|$)",Pattern.CASE_INSENSITIVE);
         Matcher m=p.matcher(s);
         if(m.find()){
             String digits=m.group(1).replaceAll("[^0-9]","");
             return digits+" ₽";
         }
         // Some screen layouts put the currency before the amount.
-        Matcher reverse=Pattern.compile("(?:₽|руб(?:лей|ля)?|р\\\\.?)\\\\s*([0-9]{2,5})(?:\\\\s|$)",Pattern.CASE_INSENSITIVE).matcher(s);
+        Matcher reverse=Pattern.compile("(?:₽|руб(?:лей|ля)?|р\\.?)\\s*([0-9]{2,5})(?:\\s|$)",Pattern.CASE_INSENSITIVE).matcher(s);
         return reverse.find()?reverse.group(1)+" ₽":null;
     }
     private String findDistance(String s){
