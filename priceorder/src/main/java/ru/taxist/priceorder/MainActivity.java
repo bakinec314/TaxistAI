@@ -118,7 +118,7 @@ public class MainActivity extends Activity {
         }
         TessBaseAPI api=new TessBaseAPI();
         if(!api.init(getFilesDir().getAbsolutePath(),"rus+eng"))throw new Exception("Не запустился модуль распознавания");
-        api.setImage(bitmap); String value=api.getUTF8Text(); api.end(); return value==null?"":value;
+        api.setImage(bitmap); String value=api.getUTF8Text(); api.recycle(); return value==null?"":value;
     }
     private double number(String text,String regex) {
         Matcher m=Pattern.compile(regex,Pattern.CASE_INSENSITIVE|Pattern.UNICODE_CASE).matcher(text);
