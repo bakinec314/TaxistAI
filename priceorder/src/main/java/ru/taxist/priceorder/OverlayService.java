@@ -7,6 +7,8 @@ import android.graphics.PixelFormat;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.IBinder;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
@@ -21,6 +23,8 @@ public class OverlayService extends Service {
     private float downRawX, downRawY;
     private int downX, downY;
     private boolean dragged = false;
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private final Runnable cancelNoticeTimeout = this::hide;
     private static final int DRAG_THRESHOLD = 8;
 
     @Override public void onCreate() {
@@ -87,6 +91,7 @@ public class OverlayService extends Service {
     }
 
     private void show(String value) {
+        handler.removeCallbacks(cancelNoticeTimeout);
         view.setText(value == null || value.trim().isEmpty() ? "≈ — ₽" : value);
         if (!attached) {
             try { wm.addView(view, lp); attached = true; }
@@ -97,6 +102,7 @@ public class OverlayService extends Service {
     }
 
     private void hide() {
+        handler.removeCallbacks(cancelNoticeTimeout);
         if (attached) {
             try { wm.removeView(view); } catch (Exception ignored) { }
             attached = false;
@@ -110,7 +116,7 @@ public class OverlayService extends Service {
         else if ("HIDE".equals(action)) hide();
         else if ("CANCEL".equals(action)) {
             show("Клиент отменил · жду новый заказ");
-            view.postDelayed(this::hide, 2500L);
+            handler.postDelayed(cancelNoticeTimeout, 2500L);
         } else if ("FINISH".equals(action)) show("Заказ завершён · добавьте итог");
         return START_STICKY;
     }
