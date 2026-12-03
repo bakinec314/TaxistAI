@@ -1,7 +1,7 @@
 package ru.taxist.priceorder;
 
 import android.app.Activity;
-import android.content.Intent;
+import android.content.Intent;import android.provider.Settings;import android.net.Uri;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
@@ -33,7 +33,7 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         getWindow().setStatusBarColor(0xFF090B12);
         getWindow().setNavigationBarColor(0xFF090B12);
-        makeScreen();
+        makeScreen();\n        if(!Settings.canDrawOverlays(this)){Intent p=new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,Uri.parse("package:"+getPackageName()));startActivity(p);}\n        startService(new Intent(this,OverlayService.class).setAction("HIDE"));
     }
     private GradientDrawable bg(int color,int radius,int border) {
         GradientDrawable d=new GradientDrawable(); d.setColor(color); d.setCornerRadius(radius);
@@ -65,7 +65,7 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams st=new LinearLayout.LayoutParams(-1,-2); st.topMargin=8; card.addView(status,st);
         explanation=label("Сумма ориентировочная и не является ценой Яндекса.",12,0xFF9BA5B8,false);
         LinearLayout.LayoutParams ep=new LinearLayout.LayoutParams(-1,-2); ep.topMargin=8; card.addView(explanation,ep);
-        Button incoming=action("＋  Скриншот нового заказа",true);
+        Button permissions=action("Включить плавающую плашку",false); LinearLayout.LayoutParams perm=new LinearLayout.LayoutParams(-1,46); perm.topMargin=14; root.addView(permissions,perm); permissions.setOnClickListener(v->{if(!Settings.canDrawOverlays(this))startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,Uri.parse("package:"+getPackageName())));else startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));});\n        Button incoming=action("＋  Скриншот нового заказа",true);
         LinearLayout.LayoutParams bp=new LinearLayout.LayoutParams(-1,58); bp.topMargin=22; root.addView(incoming,bp);
         incoming.setOnClickListener(v->choose(PICK_ORDER));
         Button finished=action("✓  Итоговая сумма после поездки",false);
@@ -110,8 +110,8 @@ public class MainActivity extends Activity {
     }
     private String recognize(Bitmap bitmap) throws Exception {
         File dir=new File(getFilesDir(),"tessdata"); if(!dir.exists()&&!dir.mkdirs())throw new Exception("Не удалось создать каталог OCR");
-        File trained=new File(dir,"rus.traineddata");
-        if(!trained.exists()) {
+        File trained=new File(dir,"rus.traineddata"); File english=new File(dir,"eng.traineddata");
+        if(!trained.exists() || !english.exists()) {
             try(InputStream in=getAssets().open("rus.traineddata");FileOutputStream out=new FileOutputStream(trained)) {
                 byte[] b=new byte[8192]; int n; while((n=in.read(b))!=-1)out.write(b,0,n);
             }
