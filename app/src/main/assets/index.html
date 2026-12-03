@@ -1,74 +1,71 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101318"><title>Taxist AI</title>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14"><title>Таксист ИИ</title>
 <style>
-:root{--bg:#101318;--panel:#1a1f27;--panel2:#222934;--text:#f4f6f8;--muted:#9ba7b5;--yellow:#ffd43b;--green:#57d69a;--red:#ff7474;--line:#303845}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#252d38 0,#101318 48%);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px 14px calc(34px + env(safe-area-inset-bottom));}
-.wrap{max-width:680px;margin:auto}.top{display:flex;align-items:center;gap:12px;margin:5px 2px 18px}.logo{width:54px;height:54px;border-radius:17px;background:var(--yellow);display:grid;place-items:center;color:#111;font-size:26px;box-shadow:0 6px 22px #ffd43b22}.brand{flex:1}.brand h1{font-size:21px;margin:0;font-weight:800;letter-spacing:.2px}.brand p{margin:3px 0;color:var(--muted);font-size:13px}.version{border:1px solid #47515e;border-radius:20px;padding:6px 10px;color:#dbe1e8;font-size:12px}
-.hero{background:linear-gradient(145deg,#29323e,#202731);border:1px solid #394451;border-radius:24px;padding:20px;margin-bottom:15px;box-shadow:0 12px 30px #0002}.hero h2{font-size:22px;line-height:1.2;margin:0 0 8px}.hero p{margin:0;color:#b9c3cf;line-height:1.45;font-size:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:17px;margin:14px 0;box-shadow:0 8px 20px #0002}.head{display:flex;align-items:center;gap:9px;margin:0 0 13px;font-size:17px;font-weight:750}.head .ico{width:34px;height:34px;border-radius:11px;background:#303946;display:grid;place-items:center;font-size:18px}.upload{border:1px dashed #586575;background:#202630;border-radius:16px;padding:15px;text-align:center}.upload input{max-width:100%;margin-top:12px;color:var(--muted)}button{border:0;border-radius:14px;background:var(--yellow);color:#141414;font-weight:750;font-size:15px;padding:13px 15px;min-height:48px;cursor:pointer}button.secondary{background:#303946;color:#f4f6f8;border:1px solid #424e5c}button:disabled{opacity:.55}.wide{width:100%}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field label{display:block;color:var(--muted);font-size:13px;margin:0 0 7px}.field input,.field select{width:100%;background:#11151b;color:var(--text);border:1px solid #3b4653;border-radius:12px;padding:13px;font-size:17px;outline:none}.field input:focus{border-color:var(--yellow)}.result{background:linear-gradient(135deg,#2b333e,#202630);border:1px solid #4a5664;border-radius:17px;padding:15px;margin-top:12px}.result .label{font-size:13px;color:var(--muted)}.result strong{display:block;font-size:28px;margin:4px 0}.status{border-radius:12px;padding:11px 12px;font-weight:750;margin-top:12px;background:#343b46}.status.good{background:#153a2c;color:#8ef0bc}.status.bad{background:#462b2b;color:#ffb1b1}.status.mid{background:#493b20;color:#ffe08b}.small{color:var(--muted);font-size:12px;line-height:1.5}.settings{display:none}.settings.open{display:block}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.history-item{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.history-item:last-child{border-bottom:0}.foot{text-align:center;color:#768291;font-size:12px;margin:20px 8px}.pill{display:inline-flex;background:#303946;border-radius:99px;padding:6px 10px;color:#cbd5df;font-size:12px;margin:3px 0}.hide{display:none!important}@media(max-width:390px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h2{font-size:20px}.field input,.field select{padding:11px 9px}.field label{font-size:12px}}
-/* iOS-inspired glass redesign */
-:root{--bg:#090c12;--panel:rgba(255,255,255,.075);--panel2:rgba(255,255,255,.11);--text:#f6f7fb;--muted:#a9b2c2;--yellow:#ffd43b;--green:#57d69a;--red:#ff7474;--line:rgba(255,255,255,.13)}
-body{background:radial-gradient(ellipse at 12% -10%,rgba(113,136,184,.35),transparent 44%),radial-gradient(ellipse at 100% 20%,rgba(62,95,119,.18),transparent 36%),#090c12;padding:18px 15px calc(38px + env(safe-area-inset-bottom));letter-spacing:.1px}
-.wrap{max-width:620px}.top{margin:8px 2px 22px;gap:14px}.logo{background:linear-gradient(145deg,#ffe66a,#ffb900);border-radius:19px;width:58px;height:58px;box-shadow:0 10px 28px rgba(255,212,59,.18)}.brand h1{font-size:22px;letter-spacing:-.4px}.brand p{font-size:13px}.version{background:rgba(255,255,255,.07);backdrop-filter:blur(20px);border-color:rgba(255,255,255,.17);padding:7px 12px;border-radius:22px}
-.hero{background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.17);backdrop-filter:blur(28px);border-radius:28px;padding:22px;margin-bottom:17px;box-shadow:0 20px 50px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.12)}.hero h2{font-size:24px;letter-spacing:-.65px}.hero p{font-size:14px;color:#c3cad5}
-.card{background:linear-gradient(145deg,rgba(255,255,255,.095),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(24px);border-radius:25px;padding:18px;margin:15px 0;box-shadow:0 16px 38px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.07)}
-.head{font-size:17px;letter-spacing:-.2px;margin-bottom:15px}.head .ico{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.09);border-radius:13px}
-.upload{border:1px dashed rgba(255,255,255,.25);background:rgba(255,255,255,.045);border-radius:19px;padding:18px}.upload input{font-size:14px}
-button{border-radius:17px;background:linear-gradient(145deg,#ffe16a,#ffc500);box-shadow:0 7px 18px rgba(255,198,0,.12);padding:15px 16px;min-height:52px;font-weight:780;letter-spacing:-.1px;transition:transform .15s ease}button:active{transform:scale(.985)}button.secondary{background:rgba(255,255,255,.09);box-shadow:none;border:1px solid rgba(255,255,255,.15);color:#f5f7fa}
-.field label{font-size:13px;letter-spacing:.1px}.field input,.field select{background:rgba(5,9,15,.5);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:14px;font-size:17px}.field input:focus,.field select:focus{border-color:rgba(255,215,70,.85);box-shadow:0 0 0 3px rgba(255,215,70,.12)}
-.result{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:17px}.result strong{font-size:29px;letter-spacing:-.6px}.status{border-radius:15px;padding:13px}.status.good{background:rgba(33,173,113,.16);color:#9df2c5;border:1px solid rgba(81,225,158,.18)}.status.bad{background:rgba(255,87,87,.13);color:#ffc0c0;border:1px solid rgba(255,110,110,.18)}.status.mid{background:rgba(255,197,58,.14);color:#ffe49a;border:1px solid rgba(255,197,58,.18)}
-.small{line-height:1.55}.history-item{padding:13px 3px;border-bottom:1px solid rgba(255,255,255,.1)}.pill{background:rgba(255,255,255,.09)}.foot{padding-top:10px}
-@media(max-width:390px){body{padding-left:12px;padding-right:12px}.card{padding:16px;border-radius:23px}.hero{padding:20px;border-radius:25px}.hero h2{font-size:22px}.grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){button{transition:none}}/* 7.3 native-mobile visual pass */
-:root{--bg:#0b0e14;--panel:rgba(25,31,40,.92);--yellow:#f6cb46}
-html{background:#0b0e14;scroll-behavior:smooth}
-body{padding:10px 12px 30px;background:radial-gradient(ellipse at 18% 0%,rgba(70,91,125,.3),transparent 40%),#0b0e14;font-size:15px}
-.wrap{max-width:560px}
-.top{padding:4px 2px 14px;margin:2px 0 16px}
-.logo{width:50px;height:50px;border-radius:16px;box-shadow:none}
-.brand h1{font-size:20px}.brand p{font-size:12px}
-.version{font-size:11px;letter-spacing:.5px;background:rgba(255,255,255,.04)}
-.hero{border-radius:24px;padding:20px 19px;background:linear-gradient(145deg,#293546,#19222e);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 28px rgba(0,0,0,.2);margin-bottom:13px}
-.hero h2{font-size:22px;line-height:1.18}.hero p{line-height:1.55}
-.card{border-radius:22px;padding:16px;margin:12px 0;background:rgba(23,29,38,.92);border:1px solid rgba(255,255,255,.09);box-shadow:0 10px 26px rgba(0,0,0,.14)}
-.head{font-size:16px;margin-bottom:12px}.head .ico{width:32px;height:32px;border-radius:12px}
-.upload{padding:15px;border-radius:17px;background:#111720}
-button{border-radius:15px;min-height:48px;padding:13px 15px;background:#f6cb46;box-shadow:none;font-size:14px}
-button.secondary{background:#293442;border:1px solid rgba(255,255,255,.09)}
-.field input,.field select{padding:13px 12px;border-radius:14px;background:#10151d;font-size:16px}
-.result{border-radius:17px;padding:15px;background:#222c39}
-.status{border-radius:14px}
-.foot{margin:18px 4px;color:#778497}
-.hero, .card, .version, .upload{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-@media(max-width:380px){body{padding-left:9px;padding-right:9px}.card{padding:14px}.grid{gap:9px}.hero h2{font-size:20px}}
-</style></head>
-<body><main class="wrap">
-<header class="top"><div class="logo">🚕</div><div class="brand"><h1>Таксист ИИ</h1><p>Помощник оценки заказа · 7.6</p></div><div class="version">7.6</div></header>
-<section class="card" id="autoSetupCard"><div class="head"><span class="ico">🛠️</span>Автонастройка с подтверждением</div><p class="small">Taxist AI проверит внутренние настройки и предложит изменения. Ничего не применяется без твоего подтверждения.</p><button class="secondary wide" id="checkSetup">Проверить и предложить</button><div id="setupProposal" class="result hide"><div class="label">Предложенные настройки</div><div id="setupText" class="small"></div><button id="confirmSetup" class="wide" style="margin-top:12px">Подтвердить и применить</button><button id="rejectSetup" class="secondary wide" style="margin-top:8px">Не менять</button></div><div id="setupStatus" class="small" style="margin-top:8px"></div></section>\n<section class="hero"><h2>Оцени заказ до решения</h2><p>Загрузи снимок предложения или введи параметры вручную. OCR может ошибаться — проверяй распознанные данные.</p></section>
-<section class="card"><div class="head"><span class="ico">📷</span>Снимок заказа</div><div class="upload"><div style="font-weight:700">Выбери скриншот карточки</div><div class="small">Распознавание выполняется на устройстве в браузере</div><input id="shot" type="file" accept="image/*"></div><button id="ocr" class="wide" style="margin-top:12px" disabled>Распознать текст на снимке</button><div id="ocrStatus" class="small" style="margin-top:10px"></div></section>
-<section class="card"><div class="head"><span class="ico">🧾</span>Параметры заказа</div><div class="grid">
-<div class="field"><label>Цена заказа, ₽</label><input id="price" inputmode="decimal" placeholder="Например, 850"></div>
-<div class="field"><label>Тариф</label><select id="tariff"><option>Комфорт</option><option>Комфорт+</option><option>Другой / не определён</option></select></div>
-<div class="field"><label>Подача, км</label><input id="pickup" inputmode="decimal" placeholder="0"></div>
-<div class="field"><label>Маршрут А → Б, км</label><input id="trip" inputmode="decimal" placeholder="0"></div>
-<div class="field"><label>Время подачи, мин</label><input id="pickupTime" inputmode="numeric" placeholder="0"></div>
-<div class="field"><label>Время поездки, мин</label><input id="tripTime" inputmode="numeric" placeholder="0"></div>
-</div><button class="wide" id="calc" style="margin-top:14px">Оценить заказ</button><div id="result" class="result hide"><div class="label">Расчёт</div><strong id="summary">—</strong><div id="details" class="small"></div><div id="status" class="status"></div></div></section>
-<section class="card" id="costProfile"><div class="head"><span class="ico">⛽</span>Себестоимость автомобиля</div><p class="small">Заполни один раз и подтверждай сохранение. Расчёт включает подачу и поездку.</p><div class="grid"><div class="field"><label>Расход топлива, л/100 км</label><input id="fuelRate" inputmode="decimal" value="10"></div><div class="field"><label>Цена топлива, ₽/л</label><input id="fuelPrice" inputmode="decimal" value="60"></div><div class="field"><label>Обслуживание, ₽/км</label><input id="maintKm" inputmode="decimal" value="3"></div><div class="field"><label>Износ и шины, ₽/км</label><input id="wearKm" inputmode="decimal" value="4"></div><div class="field"><label>Комиссия и налог, %</label><input id="feePct" inputmode="decimal" value="0"></div><div class="field"><label>Прочие расходы на заказ, ₽</label><input id="extraCost" inputmode="decimal" value="0"></div></div><button id="saveCostProfile" class="secondary wide" style="margin-top:12px">Предложить сохранение профиля</button><div id="costProposal" class="result hide"><div id="costProposalText" class="small"></div><button id="confirmCost" class="wide" style="margin-top:10px">Подтвердить профиль</button><button id="cancelCost" class="secondary wide" style="margin-top:8px">Отмена</button></div><div id="costProfileStatus" class="small"></div></section>\n<section class="card"><div class="row"><div class="head" style="margin:0"><span class="ico">⚙️</span>Пороги оценки</div><button class="secondary" id="toggleSettings" style="min-height:40px;padding:8px 12px">Настройки</button></div><div class="settings" id="settings"><div class="grid" style="margin-top:14px"><div class="field"><label>Минимум ₽/км</label><input id="minKm" inputmode="decimal" value="35"></div><div class="field"><label>Минимум ₽/час</label><input id="minHour" inputmode="decimal" value="1200"></div></div><button id="saveSettings" class="secondary wide" style="margin-top:12px">Сохранить пороги</button></div><p class="small">Оценка ориентировочная и основана на введённых данных и твоих порогах, а не на официальной информации Яндекс Про.</p></section>
-<section class="card"><div class="row"><div class="head" style="margin:0"><span class="ico">🕘</span>Последние оценки</div><button class="secondary" id="clearHistory" style="min-height:40px;padding:8px 12px">Очистить</button></div><div id="history" class="small" style="margin-top:10px">История пока пустая</div></section>
-<div class="foot">Taxist AI · 7.6 · OCR и расчёт выполняются локально в браузере</div></main>
+:root{color-scheme:dark;--bg:#0b0e14;--panel:#171e29;--line:#303b4b;--text:#f5f7fb;--muted:#aab5c5;--yellow:#f6cb46;--green:#29c77b;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;padding:14px 12px 28px;background:radial-gradient(ellipse at 20% 0,#263449 0,transparent 42%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Roboto,sans-serif}
+main{max-width:560px;margin:auto}.top{display:flex;align-items:center;gap:12px;margin:4px 2px 18px}.logo{width:48px;height:48px;border-radius:16px;background:var(--yellow);display:grid;place-items:center;color:#111;font-size:26px}.brand{flex:1}.brand b{font-size:20px}.brand small{display:block;color:var(--muted);margin-top:2px}.card{background:linear-gradient(145deg,#1c2634,#141a24);border:1px solid var(--line);border-radius:22px;padding:17px;margin:12px 0;box-shadow:0 12px 28px #0003}.hero h2{margin:0 0 7px;font-size:22px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.heading{font-weight:750;font-size:16px;margin:0 0 13px}.upload{border:1px dashed #59677a;border-radius:16px;padding:16px;text-align:center;background:#111720}input,select{width:100%;min-width:0;background:#0d131c;color:var(--text);border:1px solid #3a4657;border-radius:13px;padding:12px;font:inherit}input:focus,select:focus{outline:2px solid #f6cb4670;border-color:var(--yellow)}label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{min-width:0}button{border:0;border-radius:14px;padding:14px;background:var(--yellow);color:#171717;font-weight:800;font-size:15px;width:100%;min-height:48px;margin-top:12px}button:disabled{opacity:.5}.secondary{background:#2a3545;color:var(--text);border:1px solid #435064}.result{display:none;margin-top:13px;padding:15px;border-radius:17px;background:#0e1820;border:1px solid #334455}.result.show{display:block}.big{font-size:28px;font-weight:850;margin:5px 0}.status{font-weight:800;margin-top:8px}.good{color:#75e5aa}.bad{color:#ff9999}.mid{color:#ffdf81}.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}#ocrStatus{margin-top:9px;white-space:pre-wrap}.hidden{display:none!important}@media(max-width:360px){body{padding-left:9px;padding-right:9px}.card{padding:14px}.grid{gap:8px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body><main>
+<header class="top"><div class="logo">🚕</div><div class="brand"><b>Таксист ИИ</b><small>Оценка заказа · версия 7.7</small></div></header>
+<section class="card hero"><h2>Проверь цену до принятия</h2><div class="muted">Можно распознать цену со скриншота или ввести данные вручную. Программа не принимает и не отклоняет заказы.</div></section>
+<section class="card"><h3 class="heading">📷 Снимок заказа</h3><div class="upload"><b>Выбери скриншот Яндекс Про</b><div class="muted">Распознавание текста на устройстве</div><input id="shot" type="file" accept="image/*" style="margin-top:12px"></div><button id="ocr" disabled>Распознать цену</button><div id="ocrStatus" class="muted"></div></section>
+<section class="card"><h3 class="heading">🧾 Данные заказа</h3><div class="grid">
+<div class="field"><label for="price">Цена заказа, ₽</label><input id="price" inputmode="decimal" placeholder="Например, 850"></div>
+<div class="field"><label for="trip">Маршрут, км</label><input id="trip" inputmode="decimal" placeholder="8,5"></div>
+<div class="field"><label for="pickup">Подача, км</label><input id="pickup" inputmode="decimal" placeholder="1,2"></div>
+<div class="field"><label for="minutes">Общее время, мин</label><input id="minutes" inputmode="numeric" placeholder="22"></div>
+<div class="field"><label for="fuelRate">Расход топлива, л/100 км</label><input id="fuelRate" inputmode="decimal" value="10"></div>
+<div class="field"><label for="fuelPrice">Цена топлива, ₽/л</label><input id="fuelPrice" inputmode="decimal" value="60"></div>
+<div class="field"><label for="costKm">Прочие расходы, ₽/км</label><input id="costKm" inputmode="decimal" value="7"></div>
+<div class="field"><label for="fee">Комиссия и налог, %</label><input id="fee" inputmode="decimal" value="0"></div>
+</div><button id="calc">Оценить заказ</button><div id="result" class="result"><div class="muted">Ожидаемый чистый доход</div><div id="summary" class="big">—</div><div id="details" class="muted"></div><div id="status" class="status"></div></div></section>
+<div class="note">Расчёт ориентировочный. Точность распознавания зависит от качества снимка. Цена, распознанная с экрана Яндекс Про, должна быть проверена водителем.</div>
+</main>
 <script>
-const $=id=>document.getElementById(id);let file=null;\nfunction num(id){return parseFloat(String($(id).value||'').replace(',','.'))||0}\nfunction safeHistory(){try{return JSON.parse(localStorage.getItem('taxistHistory71')||'[]')}catch(e){return []}}
-
-function setStatus(s,c){$('status').textContent=s;$('status').className='status '+c}
-$('shot').addEventListener('change',e=>{file=e.target.files[0]||null;$('ocr').disabled=!file;$('ocrStatus').textContent=file?file.name:''});
-$('toggleSettings').onclick=()=> $('settings').classList.toggle('open');
-$('saveSettings').onclick=()=>{localStorage.setItem('taxistMinKm',$('minKm').value);localStorage.setItem('taxistMinHour',$('minHour').value);$('ocrStatus').textContent='Пороги сохранены.'};
-$('minKm').value=localStorage.getItem('taxistMinKm')||'35';$('minHour').value=localStorage.getItem('taxistMinHour')||'1200';
-function renderHistory(){let h=safeHistory();$('history').innerHTML=h.length?h.slice(0,5).map(x=>'<div class="history-item"><b>'+x.price+' ₽ · '+x.tariff+'</b><br>'+x.km+' км · '+x.perKm+' ₽/км · '+x.perHour+' ₽/ч<br><span class="small">'+x.status+'</span></div>').join(''):'История пока пустая'}
-$('clearHistory').onclick=()=>{localStorage.removeItem('taxistHistory71');renderHistory()};
-$('calc').onclick=()=>{
- let p=num('price'),pk=num('pickup'),tr=num('trip'),pt=num('pickupTime'),tt=num('tripTime'),km=pk+tr,min=pt+tt;
- if(p<=0||km<=0||min<=0){$('result').classList.remove('hide');$('summary').textContent='Недостаточно данных';$('details').textContent='Укажи цену, километраж и время подачи/поездки.';setStatus('Не удалось оценить — заполни параметры','mid');return}
- let perKm=p/km,perHour=p*60/min,mk=num('minKm'),mh=num('minHour'),good=perKm>=mk&&perHour>=mh,near=perKm>=mk*.9&&perHour>=mh*.9;\n let fuel=num('fuelRate')/100*num('fuelPrice')*km,maint=num('maintKm')*km,wear=num('wearKm')*km,fees=p*num('feePct')/100,extra=num('extraCost'),cost=fuel+maint+wear+fees+extra,net=p-cost,netKm=net/km,netHour=net*60/min;
- $('result').classList.remove('hide');$('summary').textContent=Math.round(netKm)+' ₽/км · '+Math.round(netHour)+' ₽/ч · прибыль '+Math.round(net)+' ₽';$('details').textContent='Общий путь: '+km.toFixed(1)+' км · Общее время: '+min+' мин · Тариф: '+$('tariff').value+'\\nСебестоимость ≈ '+Math.round(cost)+' ₽ (топливо '+Math.round(fuel)+' ₽, обслуживание '+Math.round(maint)+' ₽, износ '+Math.round(wear)+' ₽, комиссия/налог '+Math.round(fees)+' ₽, прочее '+Math.round(extra)+' ₽).\\nВыручка '+Math.round(p)+' ₽; чистый остаток ≈ '+Math.round(net)+' ₽.';>
+'use strict';
+const $=id=>document.getElementById(id);
+let selectedFile=null;
+function number(id){const raw=String($(id).value||'').trim().replace(/\\s/g,'').replace(',','.');const n=Number(raw);return Number.isFinite(n)?n:0;}
+function extractPrice(text){
+ const s=String(text||'').replace(/[\\u00a0\\u202f]/g,' ').replace(/руб(?:лей|ля)?/giu,'₽');
+ const patterns=[/(\\d{1,3}(?:[ .]\\d{3})+|\\d{2,6})\\s*₽/u,/₽\\s*(\\d{2,6})/u];
+ for(const p of patterns){const m=s.match(p);if(m){const raw=(m[1]||m[0]).replace(/[^0-9]/g,'');const n=Number(raw);if(n>=30&&n<=100000)return String(n);}}
+ return null;
+}
+$('shot').addEventListener('change',e=>{selectedFile=e.target.files&&e.target.files[0]||null;$('ocr').disabled=!selectedFile;$('ocrStatus').textContent=selectedFile?selectedFile.name:'';});
+$('ocr').addEventListener('click',async()=>{
+ if(!selectedFile)return;
+ $('ocr').disabled=true;$('ocrStatus').textContent='Распознаю текст…';
+ try{
+  if(!window.Tesseract)throw new Error('Не удалось загрузить модуль OCR. Проверь подключение к интернету и попробуй ещё раз.');
+  const result=await Tesseract.recognize(selectedFile,'rus+eng');
+  const text=result&&result.data?result.data.text:'';
+  const price=extractPrice(text);
+  if(price){$('price').value=price;$('ocrStatus').textContent='Найдена цена: '+price+' ₽. Проверь её перед расчётом.';}
+  else{$('ocrStatus').textContent='Не удалось уверенно найти цену. Введи её вручную.';}
+ }catch(err){$('ocrStatus').textContent='Ошибка распознавания: '+(err&&err.message?err.message:'неизвестная ошибка');}
+ finally{$('ocr').disabled=!selectedFile;}
+});
+$('calc').addEventListener('click',()=>{
+ const price=number('price'),trip=number('trip'),pickup=number('pickup'),minutes=number('minutes');
+ const distance=trip+pickup;
+ const result=$('result');result.classList.add('show');
+ if(price<=0||trip<0||pickup<0||distance<=0||minutes<=0){$('summary').textContent='Недостаточно данных';$('details').textContent='Укажи цену, расстояние и общее время больше нуля.';$('status').textContent='Проверь введённые значения.';$('status').className='status mid';return;}
+ const fuel=number('fuelRate')/100*number('fuelPrice')*distance;
+ const operating=number('costKm')*distance;
+ const commission=price*Math.max(0,number('fee'))/100;
+ const expenses=fuel+operating+commission;
+ const net=price-expenses,perKm=net/distance,perHour=net*60/minutes;
+ const profitable=net>0&&perKm>=35&&perHour>=1200;
+ const borderline=net>0&&perKm>=30&&perHour>=900;
+ $('summary').textContent=Math.round(net)+' ₽';
+ $('details').textContent='Чистыми: '+Math.round(perKm)+' ₽/км · '+Math.round(perHour)+' ₽/ч. Путь '+distance.toFixed(1)+' км, время '+minutes+' мин. Расходы: '+Math.round(expenses)+' ₽ (топливо '+Math.round(fuel)+' ₽, эксплуатация '+Math.round(operating)+' ₽, комиссия '+Math.round(commission)+' ₽).';
+ $('status').textContent=profitable?'ВЫГОДНЫЙ ЗАКАЗ':borderline?'СРЕДНИЙ ЗАКАЗ':'НЕВЫГОДНЫЙ ЗАКАЗ';
+ $('status').className='status '+(profitable?'good':borderline?'mid':'bad');
+});
+</script></body></html>
