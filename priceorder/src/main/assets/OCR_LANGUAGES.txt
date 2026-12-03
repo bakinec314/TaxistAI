@@ -1,0 +1,1 @@
+OCR language data is downloaded by .github/workflows/build-priceorder.yml: rus.traineddata and eng.traineddata. Both are required by the app's rus+eng OCR initialization.
