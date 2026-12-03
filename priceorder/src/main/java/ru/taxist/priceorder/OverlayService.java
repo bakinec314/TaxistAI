@@ -1,0 +1,10 @@
+package ru.taxist.priceorder;
+import android.app.Service;import android.content.Intent;import android.graphics.PixelFormat;import android.graphics.drawable.GradientDrawable;import android.os.Build;import android.os.IBinder;import android.view.Gravity;import android.view.WindowManager;import android.widget.TextView;
+public class OverlayService extends Service{
+ private WindowManager wm; private TextView view; private boolean attached=false; private WindowManager.LayoutParams lp;
+ @Override public void onCreate(){super.onCreate();wm=(WindowManager)getSystemService(WINDOW_SERVICE);view=new TextView(this);view.setTextColor(0xFFFFFFFF);view.setTextSize(21);view.setTypeface(null,1);view.setGravity(Gravity.CENTER);view.setPadding(18,10,18,10);GradientDrawable bg=new GradientDrawable();bg.setColor(0xEE171D2A);bg.setCornerRadius(48);bg.setStroke(2,0xFFFFD84D);view.setBackground(bg);int type=Build.VERSION.SDK_INT>=26?WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY:WindowManager.LayoutParams.TYPE_PHONE;lp=new WindowManager.LayoutParams(-2,-2,type,WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE|WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,PixelFormat.TRANSLUCENT);lp.gravity=Gravity.TOP|Gravity.CENTER_HORIZONTAL;lp.y=100;view.setOnClickListener(v->hide());}
+ private void show(String value){view.setText(value==null||value.trim().isEmpty()?"≈ — ₽":value);if(!attached){try{wm.addView(view,lp);attached=true;}catch(Exception ignored){}}}
+ private void hide(){if(attached){try{wm.removeView(view);}catch(Exception ignored){}attached=false;}}
+ @Override public int onStartCommand(Intent i,int flags,int id){if(i==null)return START_NOT_STICKY;String a=i.getAction();if("SHOW".equals(a))show(i.getStringExtra("price"));else if("HIDE".equals(a))hide();else if("FINISH".equals(a))show("Заказ завершён · добавьте итог");return START_NOT_STICKY;}
+ @Override public IBinder onBind(Intent i){return null;}@Override public void onDestroy(){hide();super.onDestroy();}
+}
