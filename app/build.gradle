@@ -2,5 +2,11 @@ plugins { id 'com.android.application' }
 android {
     namespace 'ru.taxist.ai'
     compileSdk 35
-    defaultConfig { applicationId 'ru.taxist.ai'; minSdk 23; targetSdk 28; versionCode 76; versionName '7.6' }
+    defaultConfig {
+        applicationId 'ru.taxist.ai'
+        minSdk 23
+        targetSdk 28
+        versionCode 77
+        versionName '7.7'
+    }
 }
