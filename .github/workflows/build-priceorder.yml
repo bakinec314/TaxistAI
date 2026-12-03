@@ -14,10 +14,11 @@ jobs:
           java-version: '17'
       - uses: android-actions/setup-android@v4
       - run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-      - name: Download Russian OCR data
+      - name: Download OCR language data
         run: |
           mkdir -p priceorder/src/main/assets
           curl -fL --retry 3 https://github.com/tesseract-ocr/tessdata_fast/raw/main/rus.traineddata -o priceorder/src/main/assets/rus.traineddata
+          curl -fL --retry 3 https://github.com/tesseract-ocr/tessdata_fast/raw/main/eng.traineddata -o priceorder/src/main/assets/eng.traineddata
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
