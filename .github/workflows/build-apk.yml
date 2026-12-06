@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - fix-ui-7.0
+      - safe-independent-assistant-2026-12-06
   workflow_dispatch:
 
 jobs:
@@ -37,5 +38,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: TaxistAI-v7.6-${{ github.run_number }}
+          name: TaxistAI-safe-assistant-${{ github.run_number }}
           path: app/build/outputs/apk/debug/*.apk
