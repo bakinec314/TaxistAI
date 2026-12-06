@@ -1,4 +1,4 @@
 <resources>
-    <string name="app_name">Таксист ИИ 7.5</string>
-    <string name="service_description">TaxistAI — помощник водителя</string>
+    <string name="app_name">Таксист ИИ</string>
+    <string name="service_description">TaxistAI читает только видимый текст Яндекс Про для показа цены заказа. Не нажимает кнопки и не получает доступ к паролю или сетевым данным.</string>
 </resources>
