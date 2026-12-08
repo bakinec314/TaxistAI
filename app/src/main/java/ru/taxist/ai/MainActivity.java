@@ -1,15 +1,129 @@
 package ru.taxist.ai;
-import android.app.Activity;import android.app.AlertDialog;import android.os.Bundle;import android.content.Intent;import android.net.Uri;import android.provider.Settings;import android.view.Window;import android.graphics.Color;import android.graphics.Typeface;import android.widget.LinearLayout;import android.widget.TextView;import android.widget.Button;import android.webkit.WebView;import android.webkit.WebViewClient;import android.webkit.WebChromeClient;import android.webkit.WebSettings;import android.webkit.ValueCallback;import android.content.ComponentName;
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.content.Intent;
+import android.net.Uri;
+import android.view.Window;
+import android.graphics.Color;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.webkit.WebChromeClient;
+import android.webkit.WebSettings;
+import android.webkit.ValueCallback;
+
 public class MainActivity extends Activity {
-private WebView web;private TextView permissionText;private ValueCallback<Uri[]> uploadCallback;private static final int PICK_IMAGE=431;private int dp(float v){return (int)(v*getResources().getDisplayMetrics().density+0.5f);}
-private TextView text(String s,int size,int color,boolean bold){TextView t=new TextView(this);t.setText(s);t.setTextSize(size);t.setTextColor(color);if(bold)t.setTypeface(null,Typeface.BOLD);return t;}
-@Override public void onCreate(Bundle b){super.onCreate(b);Window w=getWindow();w.setStatusBarColor(Color.rgb(10,13,19));w.setNavigationBarColor(Color.rgb(10,13,19));LinearLayout shell=new LinearLayout(this);shell.setOrientation(LinearLayout.VERTICAL);shell.setBackgroundColor(Color.rgb(10,13,19));LinearLayout top=new LinearLayout(this);top.setOrientation(LinearLayout.VERTICAL);top.setPadding(dp(16),dp(13),dp(16),dp(12));top.setBackgroundColor(Color.rgb(18,23,31));top.addView(text("🚕 Taxist AI",22,Color.WHITE,true));TextView sub=text("Помощник водителя · 7.6",13,Color.rgb(166,179,194),false);LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(-1,-2);sp.topMargin=dp(4);top.addView(sub,sp);permissionText=text("",13,Color.rgb(225,230,238),false);permissionText.setPadding(dp(12),dp(10),dp(12),dp(10));permissionText.setBackgroundColor(Color.rgb(34,42,53));LinearLayout.LayoutParams pp=new LinearLayout.LayoutParams(-1,-2);pp.topMargin=dp(10);top.addView(permissionText,pp);Button setup=button("Помощь с настройкой");LinearLayout.LayoutParams bp=new LinearLayout.LayoutParams(-1,-2);bp.topMargin=dp(8);top.addView(setup,bp);setup.setOnClickListener(v->showSetup());shell.addView(top,new LinearLayout.LayoutParams(-1,-2));web=new WebView(this);web.setBackgroundColor(Color.rgb(10,13,19));WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(true);s.setAllowContentAccess(true);s.setSupportZoom(false);s.setBuiltInZoomControls(false);s.setDisplayZoomControls(false);web.setWebViewClient(new WebViewClient());web.setWebChromeClient(new WebChromeClient(){@Override public boolean onShowFileChooser(WebView view,ValueCallback<Uri[]> callback,FileChooserParams params){if(uploadCallback!=null)uploadCallback.onReceiveValue(null);uploadCallback=callback;Intent pick=new Intent(Intent.ACTION_GET_CONTENT);pick.setType("image/*");pick.addCategory(Intent.CATEGORY_OPENABLE);try{startActivityForResult(Intent.createChooser(pick,"Выбрать снимок заказа"),PICK_IMAGE);}catch(Exception e){uploadCallback=null;return false;}return true;}});web.loadUrl("file:///android_asset/index.html");shell.addView(web,new LinearLayout.LayoutParams(-1,0,1));setContentView(shell);statusUpdate();startIdleOverlay();if(!getPreferences(MODE_PRIVATE).getBoolean("setup_prompted",false)){getPreferences(MODE_PRIVATE).edit().putBoolean("setup_prompted",true).apply();web.postDelayed(()->new AlertDialog.Builder(this).setTitle("Настроить Taxist AI?").setMessage("Для работы плашки и распознавания нужно вручную включить некоторые настройки Android. Программа проведёт тебя по шагам.").setPositiveButton("Начать настройку", (d,x)->showSetup()).setNegativeButton("Позже",null).show(),500);}}
-@Override protected void onActivityResult(int requestCode,int resultCode,Intent data){super.onActivityResult(requestCode,resultCode,data);if(requestCode==PICK_IMAGE){if(uploadCallback!=null){Uri uri=resultCode==RESULT_OK&&data!=null?data.getData():null;uploadCallback.onReceiveValue(uri==null?null:new Uri[]{uri});uploadCallback=null;}}}
-private Button button(String s){Button b=new Button(this);b.setText(s);b.setAllCaps(false);b.setTextSize(14);b.setTextColor(Color.WHITE);b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.rgb(43,53,66)));return b;}
-private boolean accessibilityEnabled(){String e=Settings.Secure.getString(getContentResolver(),Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES);ComponentName c=new ComponentName(this,PriceAccessibilityService.class);return e!=null&&e.contains(c.flattenToString());}
-private void statusUpdate(){if(permissionText==null)return;boolean draw=Settings.canDrawOverlays(this),a=accessibilityEnabled();permissionText.setText((draw?"✓ Плашка":"○ Плашка")+" • "+(a?"✓ Распознавание":"○ Распознавание"));permissionText.setTextColor(draw&&a?Color.rgb(137,231,184):Color.rgb(255,221,120));}
-private void showSetup(){String[] choices={"1. Разрешить плавающую плашку","2. Включить распознавание экрана","3. Проверить настройки батареи","4. Открыть сведения о приложении","5. Проверить разрешения"};new AlertDialog.Builder(this).setTitle("Помощник установки").setItems(choices,(d,n)->{if(n==0){if(!Settings.canDrawOverlays(this))startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,Uri.parse("package:"+getPackageName())));else showInfo("Плашка","Разрешение уже включено.");}else if(n==1){showInfo("Распознавание","В системных Специальных возможностях найди Taxist AI и включи службу вручную. Android покажет предупреждение — прочитай его и включай только если согласен. Приложение не нажимает кнопки заказов.");startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));}else if(n==2){showInfo("Батарея","Если телефон выгружает приложение, открой настройки батареи и разреши Taxist AI работать в фоне или выбери режим без ограничений, если доступен. Необязательно.");try{startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));}catch(Exception e){startActivity(new Intent(Settings.ACTION_SETTINGS));}}else if(n==3){startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:"+getPackageName())));}else{statusUpdate();showInfo("Статус разрешений",(Settings.canDrawOverlays(this)?"Плашка: включена":"Плашка: выключена")+"\n"+(accessibilityEnabled()?"Распознавание: включено":"Распознавание: выключено")+"\n\nРазрешения Android включаются только вручную пользователем.");}}).setNegativeButton("Закрыть",null).show();}
-private void showInfo(String title,String message){new AlertDialog.Builder(this).setTitle(title).setMessage(message).setPositiveButton("Продолжить",null).show();}
-@Override protected void onResume(){super.onResume();statusUpdate();startIdleOverlay();}
-private void startIdleOverlay(){if(Settings.canDrawOverlays(this)){Intent i=new Intent(this,OverlayService.class);i.setAction("IDLE");try{startService(i);}catch(Exception ignored){}}}@Override public void onBackPressed(){if(web!=null&&web.canGoBack())web.goBack();else super.onBackPressed();}
+    private WebView web;
+    private ValueCallback<Uri[]> uploadCallback;
+    private static final int PICK_IMAGE = 431;
+
+    private int dp(float value) {
+        return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
+    }
+
+    private TextView text(String value, int size, int color, boolean bold) {
+        TextView view = new TextView(this);
+        view.setText(value);
+        view.setTextSize(size);
+        view.setTextColor(color);
+        if (bold) view.setTypeface(null, android.graphics.Typeface.BOLD);
+        return view;
+    }
+
+    @Override
+    public void onCreate(Bundle state) {
+        super.onCreate(state);
+        Window window = getWindow();
+        window.setStatusBarColor(Color.rgb(10, 13, 19));
+        window.setNavigationBarColor(Color.rgb(10, 13, 19));
+
+        LinearLayout shell = new LinearLayout(this);
+        shell.setOrientation(LinearLayout.VERTICAL);
+        shell.setBackgroundColor(Color.rgb(10, 13, 19));
+
+        LinearLayout header = new LinearLayout(this);
+        header.setOrientation(LinearLayout.VERTICAL);
+        header.setPadding(dp(16), dp(13), dp(16), dp(13));
+        header.setBackgroundColor(Color.rgb(18, 23, 31));
+        header.addView(text("🚕 Taxist AI", 22, Color.WHITE, true));
+        TextView subtitle = text("Распознавание только выбранного скриншота · 7.8", 12,
+                Color.rgb(166, 179, 194), false);
+        LinearLayout.LayoutParams subtitleParams = new LinearLayout.LayoutParams(-1, -2);
+        subtitleParams.topMargin = dp(4);
+        header.addView(subtitle, subtitleParams);
+
+        TextView privacy = text("Режим конфиденциальности: приложение не читает экран других приложений в фоне. Вы сами выбираете изображение для анализа.",
+                12, Color.rgb(137, 231, 184), false);
+        privacy.setPadding(dp(12), dp(9), dp(12), dp(9));
+        privacy.setBackgroundColor(Color.rgb(27, 48, 42));
+        LinearLayout.LayoutParams privacyParams = new LinearLayout.LayoutParams(-1, -2);
+        privacyParams.topMargin = dp(10);
+        header.addView(privacy, privacyParams);
+        shell.addView(header, new LinearLayout.LayoutParams(-1, -2));
+
+        web = new WebView(this);
+        web.setBackgroundColor(Color.rgb(10, 13, 19));
+        WebSettings settings = web.getSettings();
+        settings.setJavaScriptEnabled(true);
+        settings.setDomStorageEnabled(true);
+        settings.setAllowFileAccess(true);
+        settings.setAllowContentAccess(true);
+        settings.setSupportZoom(false);
+        settings.setBuiltInZoomControls(false);
+        settings.setDisplayZoomControls(false);
+        web.setWebViewClient(new WebViewClient());
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback,
+                    FileChooserParams params) {
+                if (uploadCallback != null) uploadCallback.onReceiveValue(null);
+                uploadCallback = callback;
+                Intent pick = new Intent(Intent.ACTION_GET_CONTENT);
+                pick.setType("image/*");
+                pick.addCategory(Intent.CATEGORY_OPENABLE);
+                try {
+                    startActivityForResult(Intent.createChooser(pick, "Выбрать скриншот заказа"), PICK_IMAGE);
+                } catch (Exception error) {
+                    uploadCallback = null;
+                    return false;
+                }
+                return true;
+            }
+        });
+        web.loadUrl("file:///android_asset/index.html");
+        shell.addView(web, new LinearLayout.LayoutParams(-1, 0, 1));
+        setContentView(shell);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == PICK_IMAGE && uploadCallback != null) {
+            Uri uri = resultCode == RESULT_OK && data != null ? data.getData() : null;
+            uploadCallback.onReceiveValue(uri == null ? null : new Uri[]{uri});
+            uploadCallback = null;
+        }
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (web != null && web.canGoBack()) web.goBack();
+        else super.onBackPressed();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (uploadCallback != null) {
+            uploadCallback.onReceiveValue(null);
+            uploadCallback = null;
+        }
+        if (web != null) {
+            web.stopLoading();
+            web.destroy();
+            web = null;
+        }
+        super.onDestroy();
+    }
 }
