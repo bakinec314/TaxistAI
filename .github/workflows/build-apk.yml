@@ -37,5 +37,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: TaxistAI-v7.6-${{ github.run_number }}
+          name: TaxistAI-v7.8-${{ github.run_number }}
           path: app/build/outputs/apk/debug/*.apk
