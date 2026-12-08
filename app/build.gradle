@@ -6,7 +6,7 @@ android {
         applicationId 'ru.taxist.ai'
         minSdk 23
         targetSdk 28
-        versionCode 78
-        versionName '7.8'
+        versionCode 79
+        versionName '7.9'
     }
 }
