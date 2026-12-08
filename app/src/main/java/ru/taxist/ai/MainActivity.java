@@ -48,7 +48,7 @@ public class MainActivity extends Activity {
         header.setPadding(dp(16), dp(13), dp(16), dp(13));
         header.setBackgroundColor(Color.rgb(18, 23, 31));
         header.addView(text("🚕 Taxist AI", 22, Color.WHITE, true));
-        TextView subtitle = text("Распознавание только выбранного скриншота · 7.8", 12,
+        TextView subtitle = text("Распознавание только выбранного скриншота · 7.9", 12,
                 Color.rgb(166, 179, 194), false);
         LinearLayout.LayoutParams subtitleParams = new LinearLayout.LayoutParams(-1, -2);
         subtitleParams.topMargin = dp(4);
