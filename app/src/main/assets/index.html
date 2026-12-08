@@ -6,7 +6,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0b0e14;--panel:#171e29;--line:#303b4b;--text:#f5f7fb;--muted:#aab5c5;--yellow:#f6cb46;--green:#29c77b;--red:#ff7777}
 *{box-sizing:border-box}body{margin:0;padding:14px 12px 28px;background:radial-gradient(ellipse at 20% 0,#263449 0,transparent 42%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Roboto,sans-serif}
-main{max-width:560px;margin:auto}.top{display:flex;align-items:center;gap:12px;margin:4px 2px 18px}.logo{width:48px;height:48px;border-radius:16px;background:var(--yellow);display:grid;place-items:center;color:#111;font-size:26px}.brand{flex:1}.brand b{font-size:20px}.brand small{display:block;color:var(--muted);margin-top:2px}.card{background:linear-gradient(145deg,#1c2634,#141a24);border:1px solid var(--line);border-radius:22px;padding:17px;margin:12px 0;box-shadow:0 12px 28px #0003}.hero h2{margin:0 0 7px;font-size:22px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.heading{font-weight:750;font-size:16px;margin:0 0 13px}.upload{border:1px dashed #59677a;border-radius:16px;padding:16px;text-align:center;background:#111720}input,select{width:100%;min-width:0;background:#0d131c;color:var(--text);border:1px solid #3a4657;border-radius:13px;padding:12px;font:inherit}input:focus,select:focus{outline:2px solid #f6cb4670;border-color:var(--yellow)}label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{min-width:0}button{border:0;border-radius:14px;padding:14px;background:var(--yellow);color:#171717;font-weight:800;font-size:15px;width:100%;min-height:48px;margin-top:12px}button:disabled{opacity:.5}.secondary{background:#2a3545;color:var(--text);border:1px solid #435064}.result{display:none;margin-top:13px;padding:15px;border-radius:17px;background:#0e1820;border:1px solid #334455}.result.show{display:block}.big{font-size:28px;font-weight:850;margin:5px 0}.status{font-weight:800;margin-top:8px}.good{color:#75e5aa}.bad{color:#ff9999}.mid{color:#ffdf81}.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}#ocrStatus{margin-top:9px;white-space:pre-wrap}.hidden{display:none!important}@media(max-width:360px){body{padding-left:9px;padding-right:9px}.card{padding:14px}.grid{gap:8px}}
+main{max-width:560px;margin:auto}.top{display:flex;align-items:center;gap:12px;margin:4px 2px 18px}.logo{width:48px;height:48px;border-radius:16px;background:var(--yellow);display:grid;place-items:center;color:#111;font-size:26px}.brand{flex:1}.brand b{font-size:20px}.brand small{display:block;color:var(--muted);margin-top:2px}.card{background:linear-gradient(145deg,#1c2634,#141a24);border:1px solid var(--line);border-radius:22px;padding:17px;margin:12px 0;box-shadow:0 12px 28px #0003}.hero h2{margin:0 0 7px;font-size:22px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.heading{font-weight:750;font-size:16px;margin:0 0 13px}.upload{border:1px dashed #59677a;border-radius:16px;padding:16px;text-align:center;background:#111720}input,select{width:100%;min-width:0;background:#0d131c;color:var(--text);border:1px solid #3a4657;border-radius:13px;padding:12px;font:inherit}input:focus,select:focus{outline:2px solid #f6cb4670;border-color:var(--yellow)}label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{min-width:0}button{border:0;border-radius:14px;padding:14px;background:var(--yellow);color:#171717;font-weight:800;font-size:15px;width:100%;min-height:48px;margin-top:12px}button:disabled{opacity:.5}.secondary{background:#2a3545;color:var(--text);border:1px solid #435064}.result{display:none;margin-top:13px;padding:15px;border-radius:17px;background:#0e1820;border:1px solid #334455}.result.show{display:block}.quick-popup{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:22px;background:#05080de8;backdrop-filter:blur(8px)}.quick-popup.show{display:flex}.quick-card{width:100%;max-width:390px;background:linear-gradient(145deg,#202c3b,#111923);border:1px solid #59677a;border-radius:25px;padding:22px;text-align:center;box-shadow:0 20px 60px #0009}.quick-label{font-size:13px;color:var(--muted)}.quick-price{font-size:42px;font-weight:900;margin:8px 0;color:var(--yellow)}.quick-metrics{font-size:15px;line-height:1.6}.quick-timer{height:5px;border-radius:5px;background:#3a4657;overflow:hidden;margin-top:18px}.quick-timer span{display:block;height:100%;width:100%;background:var(--yellow);transform-origin:left;animation:quickbar 3s linear forwards}@keyframes quickbar{to{transform:scaleX(0)}}.big{font-size:28px;font-weight:850;margin:5px 0}.status{font-weight:800;margin-top:8px}.good{color:#75e5aa}.bad{color:#ff9999}.mid{color:#ffdf81}.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}#ocrStatus{margin-top:9px;white-space:pre-wrap}.hidden{display:none!important}@media(max-width:360px){body{padding-left:9px;padding-right:9px}.card{padding:14px}.grid{gap:8px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 </head>
@@ -32,6 +32,15 @@ main{max-width:560px;margin:auto}.top{display:flex;align-items:center;gap:12px;m
 </div><div id="radarStatus" class="result show"><b>📡 Радар по скриншоту</b><div id="radarText" class="muted">Коэффициент ещё не распознан. Выбери скриншот или введи значение вручную.</div></div><button id="calc">Проверить коэффициент и оценить заказ</button><div id="result" class="result"><div class="muted">Ожидаемый чистый доход</div><div id="summary" class="big">—</div><div id="details" class="muted"></div><div id="status" class="status"></div></div></section>
 <div class="note">Расчёт ориентировочный. Точность распознавания зависит от качества снимка. Цена, распознанная с экрана Яндекс Про, должна быть проверена водителем.</div>
 </main>
+<div id="quickPopup" class="quick-popup" role="dialog" aria-modal="true" aria-live="polite">
+ <div class="quick-card">
+  <div class="quick-label">ПРЕДВАРИТЕЛЬНАЯ ОЦЕНКА ЗАКАЗА</div>
+  <div id="quickPrice" class="quick-price">— ₽</div>
+  <div id="quickMetrics" class="quick-metrics">Чистыми · ₽/км · ₽/ч</div>
+  <div class="quick-timer"><span></span></div>
+  <div class="muted" style="margin-top:9px">Окно закроется через 3 секунды</div>
+ </div>
+</div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
@@ -54,6 +63,16 @@ function extractCoefficient(text){
 function setRadar(message,kind){
  $('radarText').textContent=message;
  $('radarText').className='muted '+(kind||'');
+}
+let popupTimer=null;
+function showQuickPopup(net,perKm,perHour,profitable,borderline){
+ const popup=$('quickPopup');
+ $('quickPrice').textContent=Math.round(net)+' ₽';
+ $('quickMetrics').textContent=Math.round(perKm)+' ₽/км · '+Math.round(perHour)+' ₽/ч · '+(profitable?'ВЫГОДНО':borderline?'СРЕДНЕ':'НЕВЫГОДНО');
+ $('quickPrice').style.color=profitable?'var(--green)':borderline?'var(--yellow)':'var(--red)';
+ popup.classList.add('show');
+ if(popupTimer)clearTimeout(popupTimer);
+ popupTimer=setTimeout(()=>popup.classList.remove('show'),3000);
 }
 $('shot').addEventListener('change',e=>{selectedFile=e.target.files&&e.target.files[0]||null;$('ocr').disabled=!selectedFile;$('ocrStatus').textContent=selectedFile?selectedFile.name:'';});
 $('ocr').addEventListener('click',async()=>{
@@ -108,5 +127,6 @@ $('calc').addEventListener('click',()=>{
  $('status').textContent=profitable?'ВЫГОДНЫЙ ЗАКАЗ':borderline?'СРЕДНИЙ ЗАКАЗ':'НЕВЫГОДНЫЙ ЗАКАЗ';
  $('status').className='status '+(profitable?'good':borderline?'mid':'bad');
  setRadar('Коэффициент ×'+coefficient.toFixed(2)+' принят. Радар проанализировал только выбранный скриншот.','good');
+ showQuickPopup(net,perKm,perHour,profitable,borderline);
 });
 </script></body></html>
