@@ -13,11 +13,35 @@ import android.webkit.WebViewClient;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.ValueCallback;
+import android.webkit.JavascriptInterface;
+import android.provider.Settings;
+import android.os.Build;
 
 public class MainActivity extends Activity {
     private WebView web;
     private ValueCallback<Uri[]> uploadCallback;
     private static final int PICK_IMAGE = 431;
+
+    public class AndroidSetupBridge {
+        @JavascriptInterface
+        public boolean canDrawOverlays() {
+            return Build.VERSION.SDK_INT < 23 || Settings.canDrawOverlays(MainActivity.this);
+        }
+        @JavascriptInterface
+        public void openOverlaySettings() {
+            if (Build.VERSION.SDK_INT >= 23 && !Settings.canDrawOverlays(MainActivity.this)) {
+                Intent intent = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        Uri.parse("package:" + getPackageName()));
+                startActivity(intent);
+            }
+        }
+        @JavascriptInterface
+        public void openAppSettings() {
+            Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.parse("package:" + getPackageName()));
+            startActivity(intent);
+        }
+    }
 
     private int dp(float value) {
         return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
@@ -74,6 +98,7 @@ public class MainActivity extends Activity {
         settings.setBuiltInZoomControls(false);
         settings.setDisplayZoomControls(false);
         web.setWebViewClient(new WebViewClient());
+        web.addJavascriptInterface(new AndroidSetupBridge(), "AndroidSetup");
         web.setWebChromeClient(new WebChromeClient() {
             @Override
             public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback,
@@ -95,6 +120,12 @@ public class MainActivity extends Activity {
         web.loadUrl("file:///android_asset/index.html");
         shell.addView(web, new LinearLayout.LayoutParams(-1, 0, 1));
         setContentView(shell);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (web != null) web.post(() -> web.evaluateJavascript("if(window.refreshPermissionStatus) window.refreshPermissionStatus();", null));
     }
 
     @Override
